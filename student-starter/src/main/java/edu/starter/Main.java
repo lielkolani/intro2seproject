@@ -2,8 +2,8 @@ package edu.starter;
 /** Student-owned game entry point; replace this message with your own implementation. */
 public final class Main {
     public static void main() {
-        Player player = new Player(20, 100, 5, 0, 10);
-        Enemy enemy1 = new Enemy(30, 100);
+        Combatant player = new Striker();
+        Combatant enemy1 = new Standard(30, 30);
         boolean firstWin = Battle.playBattle(player, enemy1);
         boolean rewardChosen = false; // guarantees a single reward choice.
 
@@ -22,7 +22,7 @@ public final class Main {
                             player.recover(); 
                         }
                         case POW ->  {
-                            System.out.println("Applid Power."); 
+                            System.out.println("Applied Power."); 
                             player.power(); 
                         }
                     }
@@ -32,7 +32,7 @@ public final class Main {
                 }
             }
 
-            Enemy enemy2 = new Enemy(45, 45); // new enemy, same resources and max damage.
+            Combatant enemy2 = new Standard(45, 45); // new enemy, same resources and max damage.
             boolean secondWin = Battle.playBattle(player, enemy2);
             
             if (secondWin) {

@@ -7,7 +7,7 @@ public class Battle {
         return combatant.getHealth() <= 0;
     }
 
-    public static boolean playBattle(Player player, Enemy enemy) {
+    public static boolean playBattle(Combatant player, Combatant enemy) {
         Scanner scan = new Scanner(System.in);
         player.clearDefense();
         while (!isDefeated(player) && !isDefeated(enemy)) {
@@ -18,7 +18,7 @@ public class Battle {
             boolean validAction = true;
             switch (action) {
                 case "ATK" -> player.attack(enemy);
-                case "DEF" -> player.defense();
+                case "DEF" -> player.defend();
                 case "RES" -> {
                     if (!player.recoverResources()) {
                         System.out.println("Max resources!");
