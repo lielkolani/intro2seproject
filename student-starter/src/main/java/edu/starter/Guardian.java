@@ -1,6 +1,6 @@
 package edu.starter;
 
-public class Guardian extends Combatant{
+final class Guardian extends Combatant{
 
     public Guardian() {
         super(130, 130);

@@ -31,6 +31,10 @@ public class Battle {
                         validAction = false;
                     }
                 }
+                case "INFO" -> {
+                    System.out.println("--- Actions ---");
+                    System.out.println("ATK - Deals Damage Based on your profile.");
+                }
                 default -> {
                     System.out.println("Not a valid action!");
                     validAction = false;

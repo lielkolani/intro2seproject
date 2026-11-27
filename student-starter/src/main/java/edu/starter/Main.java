@@ -1,8 +1,24 @@
 package edu.starter;
+import java.util.Scanner;
 /** Student-owned game entry point; replace this message with your own implementation. */
 public final class Main {
-    public static void main() {
-        Combatant player = new Striker();
+    public static void main(String [] args) {
+        Scanner scan = new Scanner(System.in);
+        Combatant player = null;
+        while (player == null) {
+            System.out.println("Choose your profile:");
+            System.out.println("PROFILE    Max HP    Basic Attack    Defend Blocks");
+            System.out.println("STANDARD    100          10                5");
+            System.out.println("GUARDIAN    130           8                7");
+            System.out.println("STRIKER      80          12                5");
+            String choice = scan.nextLine().trim().toUpperCase();
+            switch(choice) {
+                case "GUARDIAN" -> player = new Guardian();
+                case "STRIKER" -> player = new Striker();
+                case "STANDARD" -> player = new Standard(100, 100);
+                default -> System.out.println("Not a profile. Try Again.");
+            }
+        }
         Combatant enemy1 = new Standard(30, 30);
         boolean firstWin = Battle.playBattle(player, enemy1);
         boolean rewardChosen = false; // guarantees a single reward choice.
