@@ -67,3 +67,15 @@ more than the maxHP set and the POWER reward cannot decrease your baseDamage.
 The AI suggested adding the chooseReward() method in the Reward enum, which was useful. but suggested
 ideas on implementation of the reward system which i found harder and less readable, such as taking
 console inputs in the main rather than in a new method which is now the chooseReward method.
+
+**WEEK 04**
+
+- AI REFLECTION:
+
+The prompt (Gemini):
+"Suggest five additional tests for the combatant class. Make sure they're varied and cover edge cases." 
+Redundant: Test what happens when attackDamage is less than the profile's defense. Redundant because (for now) the damage
+we get from enemies is always 10.
+Useful: Special Attack Exact Cost Boundary - Special attack succeeds when resources == 3 leaving 0 resources and dealing 15 damage,
+and fails when resouces == 0, without affecting any other aspects of the game. is useful because it checks an edge case while also
+maintaining the other stats.

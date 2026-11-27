@@ -7,10 +7,11 @@ public final class Main {
         Combatant player = null;
         while (player == null) {
             System.out.println("Choose your profile:");
-            System.out.println("PROFILE    Max HP    Basic Attack    Defend Blocks");
-            System.out.println("STANDARD    100          10                5");
-            System.out.println("GUARDIAN    130           8                7");
-            System.out.println("STRIKER      80          12                5");
+            System.out.println("PROFILE   |  Max HP  |  Basic Attack  |  Defend Blocks");
+            System.out.println("------------------------------------------------------");
+            System.out.println("STANDARD  |   100    |      10        |        5");
+            System.out.println("GUARDIAN  |   130    |       8        |        7");
+            System.out.println("STRIKER   |    80    |      12        |        5");
             String choice = scan.nextLine().trim().toUpperCase();
             switch(choice) {
                 case "GUARDIAN" -> player = new Guardian();
