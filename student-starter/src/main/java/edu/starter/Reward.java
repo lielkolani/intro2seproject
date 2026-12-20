@@ -17,7 +17,6 @@ public enum Reward {
         } else if (input.equals("POW")) {
             chosenReward = Reward.POW;
         }
-
         return chosenReward;
     }
 }

@@ -15,4 +15,8 @@ public class Striker extends Combatant{
     protected int defenseBlock() {
         return 5;
     }
+
+    public String name() {
+        return "Striker";
+    }
 }

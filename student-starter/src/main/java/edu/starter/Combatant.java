@@ -19,6 +19,7 @@ public abstract class Combatant {
 
     }
 
+    public abstract String name();
     protected abstract int baseAttack();
     protected abstract int defenseBlock();
 

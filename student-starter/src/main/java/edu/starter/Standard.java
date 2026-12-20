@@ -15,4 +15,8 @@ public class Standard extends Combatant{
     protected int defenseBlock() {
         return 5;
     }
+
+    public String name() {
+        return "Standard";
+    }
 }

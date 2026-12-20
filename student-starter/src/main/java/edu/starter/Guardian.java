@@ -16,4 +16,8 @@ final class Guardian extends Combatant{
         return 7;
     }
 
+    public String name() {
+        return "Guardian";
+    }
+
 }

@@ -1,5 +1,8 @@
 package edu.starter;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.Iterator;
+
 import org.junit.jupiter.api.Test;
 public class StarterTest {
     @Test void clampingIsCorrect(){assertEquals(10,Checks.within(12,0,10));}
@@ -214,5 +217,24 @@ public class StarterTest {
         assertEquals(delta, unit2.getHealth() - unit1.getHealth());
     }
 
-    //
+    // Week 5
+
+    @Test void iteratesEventsInInsertionOrder() {
+        EventJournal<AdventureEvent> journal = new EventJournal<>();
+        DamageEvent dmg = new DamageEvent(1, "Actor", "Target", "actionType", 15, 15);
+        RewardEvent rwd = new RewardEvent(1, "Actor", Reward.POW, 2);
+
+        journal.append(dmg);
+        journal.append(rwd);
+
+        assertEquals(2, journal.size());
+
+        Iterator<AdventureEvent> it = journal.iterator();
+        assertEquals(it.hasNext(), true);
+        assertEquals(dmg, it.next());
+        assertEquals(it.hasNext(), true);
+        assertEquals(rwd, it.next());
+        assertEquals(it.hasNext(), false);
+
+    }
 }
